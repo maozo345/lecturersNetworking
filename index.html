@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>נטוורקינג למרצים - פלטפורמה מובילה למרצים בישראל</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Heebo", Arial, sans-serif;
+        line-height: 1.6;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #4f46e5;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #374151;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #4f46e5;
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: #4f46e5;
+        border: 2px solid #4f46e5;
+      }
+
+      .btn-outline:hover {
+        background: #4f46e5;
+        color: white;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 4rem 0;
+        color: white;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      /* Founder Section */
+      .founder-section {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 3rem;
+        margin: 2rem auto;
+        max-width: 800px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .founder-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0 auto 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        font-weight: bold;
+      }
+
+      .founder-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #1f2937;
+      }
+
+      .founder-info p {
+        color: #6b7280;
+        line-height: 1.8;
+      }
+
+      /* Speaker Grid */
+      .speakers-section {
+        padding: 4rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: white;
+      }
+
+      .speakers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .speaker-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .speaker-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .speaker-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .speaker-name {
+        font-size: 1.25rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+      }
+
+      .speaker-specialty {
+        color: #6b7280;
+        margin-bottom: 1rem;
+      }
+
+      .workshops-list {
+        list-style: none;
+        margin-bottom: 1.5rem;
+      }
+
+      .workshops-list li {
+        background: #f3f4f6;
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+      }
+
+      .video-placeholder {
+        background: #f3f4f6;
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 1rem 0;
+        color: #6b7280;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 60px;
+      }
+
+      /* Login Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+      }
+
+      .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 400px;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .close {
+        font-size: 2rem;
+        cursor: pointer;
+        color: #6b7280;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #374151;
+        font-weight: 500;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #4f46e5;
+      }
+
+      /* Upload Form */
+      .upload-form {
+        display: none;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 2rem;
+        margin: 2rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-row.full-width {
+        grid-template-columns: 1fr;
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 2rem;
+        margin: 2rem 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        color: white;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        opacity: 0.8;
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 4rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .auth-buttons {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+
+      /* Animation Classes */
+      .fade-in {
+        animation: fadeIn 0.6s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav class="container">
+        <a href="#" class="logo">נטוורקינג למרצים</a>
+        <ul class="nav-links">
+          <li><a href="#home">בית</a></li>
+          <li><a href="#speakers">מרצים</a></li>
+          <li><a href="#workshops">סדנאות</a></li>
+          <li><a href="#about">אודות</a></li>
+          <li><a href="#contact">צור קשר</a></li>
+        </ul>
+        <div class="auth-buttons">
+          <a href="#" class="btn btn-outline" onclick="openModal('loginModal')"
+            >התחברות מרצים</a
+          >
+          <a href="#" class="btn btn-primary" onclick="showUploadForm()"
+            >הצטרף כמרצה</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>פלטפורמה מובילה למרצים בישראל</h1>
+        <p>
+          המקום בו מרצים מובילים פוגשים את הקהל שלהם ומשתפים את הידע והחוויות
+          שלהם
+        </p>
+      </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="container">
+      <div class="founder-section fade-in">
+        <div class="founder-image">א"צ</div>
+        <div class="founder-info">
+          <h3>אלון צדוק</h3>
+          <p>
+            מייסד הפרוייקט "נטוורקינג למרצים" אופטימי כרוני, אוהב אנשים, ילדים
+            והתקשורת איתך. החלום שלי הוא ליצור פלטפורמה שתחבר בין מרצים מעולים
+            לבין קהלים שרוצים להתפתח ולהשתפר.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container">
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-number">250+</div>
+          <div class="stat-label">מרצים פעילים</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1,500+</div>
+          <div class="stat-label">סדנאות זמינות</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">15,000+</div>
+          <div class="stat-label">משתתפים מרוצים</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">דירוג שביעות רצון</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload Form for Speakers -->
+    <section class="container">
+      <div class="upload-form" id="uploadForm">
+        <h3 style="text-align: center; margin-bottom: 2rem; color: #1f2937">
+          הוספת פרופיל מרצה חדש
+        </h3>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>שם מלא</label>
+              <input type="text" placeholder="הכנס את שמך המלא" />
+            </div>
+            <div class="form-group">
+              <label>טלפון</label>
+              <input type="tel" placeholder="050-1234567" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>אימייל</label>
+              <input type="email" placeholder="example@email.com" />
+            </div>
+            <div class="form-group">
+              <label>תחום התמחות</label>
+              <input type="text" placeholder="מוטיבציה, ניהול, מכירות..." />
+            </div>
+          </div>
+
+          <div class="form-row full-width">
+            <div class="form-group">
+              <label>תיאור קצר (עד 200 מילים)</label>
+              <textarea
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid #e5e7eb;
+                  border-radius: 10px;
+                  min-height: 100px;
+                  resize: vertical;
+                "
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>שנות ניסיון</label>
+              <input type="number" placeholder="5" />
+            </div>
+            <div class="form-group">
+              <label>מחיר לשעה (₪)</label>
+              <input type="number" placeholder="500" />
+            </div>
+          </div>
+
+          <div class="form-row full-width">
+            <div class="form-group">
+              <label>שמות סדנאות (כל סדנה בשורה נפרדת)</label>
+              <textarea
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid #e5e7eb;
+                  border-radius: 10px;
+                  min-height: 120px;
+                  resize: vertical;
+                "
+                placeholder="סדנת מנהיגות&#10;בניית צוותים&#10;מכירות יעילות"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-row full-width">
+            <div class="form-group">
+              <label
+                >קישורי יוטיוב (לסרטונים קיימים - כל קישור בשורה נפרדת)</label
+              >
+              <textarea
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid #e5e7eb;
+                  border-radius: 10px;
+                  min-height: 100px;
+                  resize: vertical;
+                "
+                placeholder="https://youtube.com/watch?v=...&#10;https://youtube.com/watch?v=..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              שמור פרופיל
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="hideUploadForm()"
+              style="width: 100%"
+            >
+              בטל
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section class="speakers-section" id="speakers">
+      <div class="container">
+        <h2 class="section-title">המרצים שלנו</h2>
+        <div class="speakers-grid" id="speakersGrid">
+          <!-- Sample Speakers -->
+          <div class="speaker-card fade-in">
+            <div class="speaker-avatar">ד"ק</div>
+            <h3 class="speaker-name">ד"ר רועי קוהן</h3>
+            <p class="speaker-specialty">מומחה למנהיגות וניהול צוותים</p>
+            <ul class="workshops-list">
+              <li>מנהיגות בעידן הדיגיטלי</li>
+              <li>בניית צוותים יעילים</li>
+              <li>תקשורת בין-אישית מתקדמת</li>
+            </ul>
+            <div class="video-placeholder">
+              📺 סרטונים זמינים - קישור ליוטיוב יוצג כאן
+            </div>
+            <div style="display: flex; gap: 0.5rem">
+              <button
+                class="btn btn-outline"
+                style="flex: 1"
+                onclick="showLectureDetails('ד״ר רועי קוהן')"
+              >
+                פרטים על ההרצאות
+              </button>
+              <button
+                class="btn btn-primary"
+                style="flex: 1"
+                onclick="checkAvailability('ד״ר רועי קוהן')"
+              >
+                בדוק זמינות
+              </button>
+            </div>
+          </div>
+
+          <div class="speaker-card fade-in">
+            <div class="speaker-avatar">מ"ל</div>
+            <h3 class="speaker-name">מיכל לוי</h3>
+            <p class="speaker-specialty">מאמנת אישית ומומחית מוטיבציה</p>
+            <ul class="workshops-list">
+              <li>העצמה אישית וביטחון עצמי</li>
+              <li>הגדרת מטרות והשגתן</li>
+              <li>איזון בין חיים לעבודה</li>
+            </ul>
+            <div class="video-placeholder">
+              📺 סרטונים זמינים - קישור ליוטיוב יוצג כאן
+            </div>
+            <div style="display: flex; gap: 0.5rem">
+              <button
+                class="btn btn-outline"
+                style="flex: 1"
+                onclick="showLectureDetails('מיכל לוי')"
+              >
+                פרטים על ההרצאות
+              </button>
+              <button
+                class="btn btn-primary"
+                style="flex: 1"
+                onclick="checkAvailability('מיכל לוי')"
+              >
+                בדוק זמינות
+              </button>
+            </div>
+          </div>
+
+          <div class="speaker-card fade-in">
+            <div class="speaker-avatar">א"ר</div>
+            <h3 class="speaker-name">אבי רוזן</h3>
+            <p class="speaker-specialty">מומחה מכירות ושירות לקוחות</p>
+            <ul class="workshops-list">
+              <li>טכניקות מכירה מתקדמות</li>
+              <li>שירות לקוחות מעולה</li>
+              <li>ניהול התנגדויות</li>
+            </ul>
+            <div class="video-placeholder">
+              📺 סרטונים זמינים - קישור ליוטיוב יוצג כאן
+            </div>
+            <div style="display: flex; gap: 0.5rem">
+              <button
+                class="btn btn-outline"
+                style="flex: 1"
+                onclick="showLectureDetails('אבי רוזן')"
+              >
+                פרטים על ההרצאות
+              </button>
+              <button
+                class="btn btn-primary"
+                style="flex: 1"
+                onclick="checkAvailability('אבי רוזן')"
+              >
+                בדוק זמינות
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>כניסה למרצים</h3>
+          <span class="close" onclick="closeModal('loginModal')">&times;</span>
+        </div>
+        <form>
+          <div class="form-group">
+            <label>אימייל</label>
+            <input type="email" placeholder="example@email.com" />
+          </div>
+          <div class="form-group">
+            <label>סיסמה</label>
+            <input type="password" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            התחבר
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Availability Check Modal -->
+    <div class="modal" id="availabilityModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>בדיקת זמינות - <span id="speakerNameModal"></span></h3>
+          <span class="close" onclick="closeModal('availabilityModal')"
+            >&times;</span
+          >
+        </div>
+        <form id="availabilityForm">
+          <div class="form-group">
+            <label>מקום</label>
+            <input
+              type="text"
+              id="eventLocation"
+              placeholder="למשל: תל אביב, משרדי החברה"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>מספר משתתפים</label>
+            <input
+              type="number"
+              id="participantsCount"
+              placeholder="50"
+              min="1"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>תאריך</label>
+            <input type="date" id="eventDate" required />
+          </div>
+          <div class="form-group">
+            <label>שם איש קשר</label>
+            <input type="text" id="contactName" placeholder="שם מלא" required />
+          </div>
+          <div class="form-group">
+            <label>טלפון</label>
+            <input
+              type="tel"
+              id="contactPhone"
+              placeholder="050-1234567"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            בדוק זמינות
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lecture Details Modal -->
+    <div class="modal" id="lectureDetailsModal">
+      <div class="modal-content" style="max-width: 600px">
+        <div class="modal-header">
+          <h3>פרטי הרצאות - <span id="speakerNameDetailsModal"></span></h3>
+          <span class="close" onclick="closeModal('lectureDetailsModal')"
+            >&times;</span
+          >
+        </div>
+        <div id="lectureDetailsContent">
+          <!-- Content will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 נטוורקינג למרצים. כל הזכויות שמורות.</p>
+        <p>נבנה בישראל 🇮🇱 עם אהבה לחינוך והשראה</p>
+      </div>
+    </footer>
+
+    <script>
+      // Modal Functions
+      function openModal(modalId) {
+        document.getElementById(modalId).style.display = "block";
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+      }
+
+      // Check Availability Function
+      function checkAvailability(speakerName) {
+        document.getElementById("speakerNameModal").textContent = speakerName;
+        openModal("availabilityModal");
+      }
+
+      // Show Lecture Details Function
+      function showLectureDetails(speakerName) {
+        document.getElementById("speakerNameDetailsModal").textContent =
+          speakerName;
+
+        // Sample lecture details data
+        const lectureData = {
+          "ד״ר רועי קוהן": {
+            lectures: [
+              {
+                title: "מנהיגות בעידן הדיגיטלי",
+                duration: "90 דקות",
+                description:
+                  "הרצאה מעמיקה על איך להוביל בעולם הטכנולוגי המשתנה",
+                price: "3,500 ₪",
+              },
+              {
+                title: "בניית צוותים יעילים",
+                duration: "120 דקות",
+                description:
+                  "כלים מעשיים לבניית צוותי עבודה מצליחים ומוטיבציה גבוהה",
+                price: "4,000 ₪",
+              },
+              {
+                title: "תקשורת בין-אישית מתקדמת",
+                duration: "75 דקות",
+                description: "שיפור כישורי התקשורת והשפעה על הסביבה",
+                price: "3,000 ₪",
+              },
+            ],
+          },
+          "מיכל לוי": {
+            lectures: [
+              {
+                title: "העצמה אישית וביטחון עצמי",
+                duration: "90 דקות",
+                description: "מסע אישי לחיזוק הביטחון העצמי והעצמה פנימית",
+                price: "2,800 ₪",
+              },
+              {
+                title: "הגדרת מטרות והשגתן",
+                duration: "120 דקות",
+                description:
+                  "מתודולוגיה מוכחת להגדרה והשגת מטרות אישיות ומקצועיות",
+                price: "3,200 ₪",
+              },
+              {
+                title: "איזון בין חיים לעבודה",
+                duration: "75 דקות",
+                description:
+                  "כלים מעשיים למציאת איזון בריא בין תחומי החיים השונים",
+                price: "2,500 ₪",
+              },
+            ],
+          },
+          "אבי רוזן": {
+            lectures: [
+              {
+                title: "טכניקות מכירה מתקדמות",
+                duration: "120 דקות",
+                description:
+                  "שיטות מכירה מודרניות וטכניקות סגירת עסקאות מוצלחות",
+                price: "4,200 ₪",
+              },
+              {
+                title: "שירות לקוחות מעולה",
+                duration: "90 דקות",
+                description: "איך ליצור חוויית לקוח בלתי נשכחת ולבנות נאמנות",
+                price: "3,500 ₪",
+              },
+              {
+                title: "ניהול התנגדויות",
+                duration: "75 דקות",
+                description: "כיצד להתמודד עם התנגדויות ולהפוך אותן להזדמנויות",
+                price: "3,000 ₪",
+              },
+            ],
+          },
+        };
+
+        const speakerData = lectureData[speakerName];
+        let contentHTML = "";
+
+        if (speakerData) {
+          speakerData.lectures.forEach((lecture) => {
+            contentHTML += `
+                        <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; background: #f9fafb;">
+                            <h4 style="color: #1f2937; margin-bottom: 0.5rem; font-size: 1.1rem;">${lecture.title}</h4>
+                            <p style="color: #6b7280; margin-bottom: 0.5rem;"><strong>משך:</strong> ${lecture.duration}</p>
+                            <p style="color: #6b7280; margin-bottom: 0.5rem;"><strong>מחיר:</strong> ${lecture.price}</p>
+                            <p style="color: #374151; line-height: 1.6;">${lecture.description}</p>
+                        </div>
+                    `;
+          });
+        }
+
+        contentHTML += `
+                <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <button class="btn btn-primary" onclick="closeModal('lectureDetailsModal'); checkAvailability('${speakerName}')">
+                        בדוק זמינות להרצאות
+                    </button>
+                </div>
+            `;
+
+        document.getElementById("lectureDetailsContent").innerHTML =
+          contentHTML;
+        openModal("lectureDetailsModal");
+      }
+
+      // Handle Availability Form Submission
+      document.addEventListener("DOMContentLoaded", function () {
+        const availabilityForm = document.getElementById("availabilityForm");
+        if (availabilityForm) {
+          availabilityForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Get form data
+            const location = document.getElementById("eventLocation").value;
+            const participants =
+              document.getElementById("participantsCount").value;
+            const date = document.getElementById("eventDate").value;
+            const contactName = document.getElementById("contactName").value;
+            const contactPhone = document.getElementById("contactPhone").value;
+
+            // Format date to Hebrew
+            const dateObj = new Date(date);
+            const hebrewDate = dateObj.toLocaleDateString("he-IL");
+
+            // Show availability confirmation
+            alert(
+              "מעולה! המרצה פנוי בתאריך המבוקש 🎉\nהעברה לווצאפ לשריון ההרצאה..."
+            );
+
+            // Prepare WhatsApp message
+            const whatsappMessage = `היי אשמח לשריין את ה${hebrewDate} ${location}`;
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = `https://wa.me/9725446530306?text=${encodedMessage}`;
+
+            // Close modal and redirect to WhatsApp
+            closeModal("availabilityModal");
+
+            // Clear form
+            availabilityForm.reset();
+
+            // Open WhatsApp in new tab
+            window.open(whatsappURL, "_blank");
+          });
+        }
+      });
+
+      // Upload Form Functions
+      function showUploadForm() {
+        document.getElementById("uploadForm").style.display = "block";
+        document
+          .getElementById("uploadForm")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function hideUploadForm() {
+        document.getElementById("uploadForm").style.display = "none";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modals = document.querySelectorAll(".modal");
+        modals.forEach((modal) => {
+          if (event.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      };
+
+      // Form Submission Handler
+      document
+        .querySelector("#uploadForm form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("תודה! הפרופיל נשמר בהצלחה. נחזור אליך בקרוב.");
+          hideUploadForm();
+        });
+
+      // Smooth Scrolling for Navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Add Animation on Scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = "fadeIn 0.6s ease-in forwards";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".speaker-card").forEach((card) => {
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>
